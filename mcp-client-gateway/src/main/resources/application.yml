@@ -9,20 +9,10 @@ spring:
       api-key: ${OPENAI_API_KEY}
     mcp:
       client:
+        name: order-mcp-client
+        version: 1.0.0
         type: ASYNC
-        sse:
+        streamable-http:
           connections:
-            orders-service:
-              url: http://localhost:8082
-  security:
-    oauth2:
-      client:
-        registration:
-          mcp-auth-client:
-            provider: keycloak
-            client-id: mcp-gateway-client
-            client-secret: ${MCP_CLIENT_SECRET:paste-keycloak-secret-here}
-            authorization-grant-type: client_credentials
-        provider:
-          keycloak:
-            issuer-uri: http://localhost:9090/realms/master
+            orders:
+              url: http://localhost:8081
