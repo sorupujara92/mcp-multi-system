@@ -1,5 +1,5 @@
 server:
-  port: 8082
+  port: 8081
 
 spring:
   application:
@@ -9,9 +9,4 @@ spring:
       server:
         name: order-mcp-server
         version: 1.0.0
-        type: ASYNC
-  security:
-    oauth2:
-      resourceserver:
-        jwt:
-          issuer-uri: http://localhost:9090/realms/master
+        protocol: STREAMABLE # Or SSE for older Spring AI 1.0.x builds
