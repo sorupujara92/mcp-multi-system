@@ -21,9 +21,9 @@ public class OrderTools {
             name = "get_order_details",
             description = "Retrieve full order details including customer, item, total, and status by order ID."
     )
-    public Mono<Order> getOrderDetails(
+    public Order getOrderDetails(
             @ToolParam(description = "The order ID, e.g., ORD-101", required = true) String orderId) {
-        return Mono.justOrEmpty(orders.get(orderId))
-                .switchIfEmpty(Mono.error(new IllegalArgumentException("Order not found: " + orderId)));
+        System.out.println(orders.get(orderId));
+        return orders.get(orderId);
     }
 }

@@ -6,13 +6,20 @@ spring:
     name: mcp-client-gateway
   ai:
     openai:
-      api-key: ${OPENAI_API_KEY}
+      api-key: ""
+      base-url: https://api.groq.com/openai
+      chat:
+          options:
+            model: openai/gpt-oss-120b
+            temperature: 0.2
     mcp:
       client:
         name: order-mcp-client
         version: 1.0.0
         type: ASYNC
-        streamable-http:
+        toolcallback:
+          enabled: true
+        sse:
           connections:
             orders:
               url: http://localhost:8081
